@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dhinakar • Professional Portfolio</title>
+  
+  <meta name="description" content="Dhinakar — Software Engineer | Full-Stack Developer | Building scalable web applications">
+  <meta name="author" content="Dhinakar">
+  
+  <!-- Open Graph for better social sharing -->
+  <meta property="og:title" content="Dhinakar — Portfolio">
+  <meta property="og:description" content="Experienced full-stack developer passionate about clean code, modern UI/UX, and performant applications.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourusername.github.io/your-portfolio/">
+  <!-- Replace with your actual image when you have one -->
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/17171f/ffffff?text=Dhinakar+Portfolio">
+  
+  <!-- Favicon placeholders – replace with your own -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  
+  <!-- Modern font: Inter (clean, professional, highly readable) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-bg:        #0a0a0f;
+      --color-surface:   #111118;
+      --color-text:      #e2e8f0;
+      --color-text-dim:  #94a3b8;
+      --color-accent:    #6366f1;     /* indigo-500 */
+      --color-accent-dark:#4f46e5;
+      --color-border:    #1e293b;
+      --radius-sm:       8px;
+      --radius-md:       12px;
+      --transition:      all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header / Hero ──────────────────────────────────────── */
+    header {
+      padding: 140px 0 160px;
+      text-align: center;
+      background: linear-gradient(to bottom, #0a0a0f 0%, #0a0a0f 70%, rgba(99,102,241,0.06) 100%);
+    }
+
+    .greeting {
+      font-size: 1.25rem;
+      color: var(--color-accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 9vw, 6.2rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, #a78bfa, #6366f1, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro {
+      font-size: 1.38rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      color: var(--color-text-dim);
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 2.2rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .social a {
+      color: var(--color-text-dim);
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .social a:hover {
+      color: var(--color-accent);
+      transform: translateY(-4px);
+    }
+
+    /* ── Main Content ───────────────────────────────────────── */
+    main {
+      padding: 100px 0;
+    }
+
+    section {
+      margin-bottom: 160px;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      width: 90px;
+      height: 5px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 1.4rem;
+      font-size: 1.1rem;
+      color: var(--color-text-dim);
+    }
+
+    .about-text strong {
+      color: white;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .skill-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 2rem;
+      transition: var(--transition);
+    }
+
+    .skill-item:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(99,102,241,0.1);
+    }
+
+    .skill-item h3 {
+      font-size: 1.32rem;
+      margin-bottom: 0.9rem;
+      color: white;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .project-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--color-accent);
+      box-shadow: 0 24px 48px rgba(99,102,241,0.12);
+    }
+
+    .project-img-placeholder {
+      height: 220px;
+      background: linear-gradient(135deg, #1e293b, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--color-text-dim);
+    }
+
+    .project-body {
+      padding: 1.8rem 2rem;
+    }
+
+    .project-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.8rem;
+      color: white;
+    }
+
+    .project-desc {
+      color: var(--color-text-dim);
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .tag {
+      background: rgba(99,102,241,0.1);
+      color: var(--color-accent);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 120px 0 80px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: white;
+      font-weight: 600;
+      font-size: 1.18rem;
+      padding: 18px 48px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 32px rgba(99,102,241,0.2);
+    }
+
+    .btn:hover {
+      background: var(--color-accent-dark);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(99,102,241,0.35);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 80px 0 120px;
+      color: var(--color-text-dim);
+      border-top: 1px solid var(--color-border);
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 100px 0 120px; }
+      h1 { font-size: 4.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="greeting">Hello, I'm</div>
+    <h1>Dhinakar</h1>
+    <p class="intro">
+      Full-Stack Developer crafting clean, scalable, and user-focused web applications.<br>
+      Passionate about modern JavaScript ecosystems, performance, and elegant design.
+    </p>
+
+    <div class="social">
+      <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/dhinakar-XXXX" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com/YOURHANDLE" target="_blank">X / Twitter</a>
+      <!-- Add more if needed: dribbble, medium, etc. -->
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a passionate <strong>full-stack developer</strong> with X+ years of experience building modern web applications.</p>
+        <p>I enjoy turning complex problems into simple, beautiful, and performant solutions. Whether it's architecting backend systems, designing intuitive UIs, or optimizing for scale — I love every part of the process.</p>
+        <p>Currently focused on <strong>TypeScript</strong>, <strong>React/Next.js</strong>, <strong>Node.js</strong>, cloud-native development, and clean architecture principles.</p>
+        <p>Outside of code: reading, fitness, coffee, and occasional hiking.</p>
+      </div>
+      <!-- You can add a real photo later -->
+      <div style="background:#1e293b; border-radius:12px; height:380px; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:1.2rem;">
+        [Your Photo / Illustration Here]
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Core Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <h3>Frontend</h3>
+        <p>React • Next.js • TypeScript • Tailwind CSS • Redux / Zustand • Framer Motion</p>
+      </div>
+      <div class="skill-item">
+        <h3>Backend</h3>
+        <p>Node.js • Express • NestJS • PostgreSQL • MongoDB • Prisma / Drizzle</p>
+      </div>
+      <div class="skill-item">
+        <h3>DevOps & Tools</h3>
+        <p>Docker • Git • CI/CD • AWS / Vercel • Linux • Testing (Jest, Cypress)</p>
+      </div>
+      <div class="skill-item">
+        <h3>Other</h3>
+        <p>UI/UX Principles • Performance Optimization • Clean Code • Agile / Scrum</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img-placeholder">Project Screenshot / Video Placeholder</div>
+        <div class="project-body">
+          <h3 class="project-title">E-Commerce Platform (Next.js + Stripe)</h3>
+          <p class="project-desc">Full-featured online store with cart, authentication, payments, admin dashboard, and responsive design.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Stripe</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-placeholder">Project Screenshot / Video Placeholder</div>
+        <div class="project-body">
+          <h3 class="project-title">Real-time Analytics Dashboard</h3>
+          <p class="project-desc">Interactive data visualization tool with live updates, charts, filters, and export features.</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Chart.js</span>
+            <span class="tag">Socket.io</span>
+            <span class="tag">Node.js</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-placeholder">Project Screenshot / Video Placeholder</div>
+        <div class="project-body">
+          <h3 class="project-title">Task Management App</h3>
+          <p class="project-desc">Modern Kanban-style productivity tool with drag & drop, teams, comments, and dark mode.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Prisma</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">React DnD</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <a href="mailto:dhinakar@example.com?subject=Hello%20from%20your%20portfolio" class="btn">Let's Work Together →</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Dhinakar • Built with passion using HTML & CSS • <a href="https://github.com/YOUR-GITHUB-USERNAME" style="color:var(--color-accent);">Source on GitHub</a></p>
+</footer>
+
+</body>
+</html>
